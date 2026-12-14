@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Генератор цитат</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Генератор цитат</h1>
+
+    <!-- 6. Цитата дня -->
+    <div class="card daily-card">
+      <div class="card-top">
+        <span class="badge">Цитата дня</span>
+        <span id="dailyDate" class="muted"></span>
+      </div>
+      <p id="dailyText" class="quote-text">Загрузка...</p>
+      <p id="dailyAuthor" class="quote-author"></p>
+    </div>
+
+    <!-- 1, 2, 5. Генерация, категории, избранное и отправка -->
+    <div class="card">
+      <div id="categories" class="categories"></div>
+
+      <div class="quote-box">
+        <span id="quoteCategory" class="tag">мотивация</span>
+        <p id="quoteText" class="quote-text">Нажмите «Новая цитата»...</p>
+        <p id="quoteAuthor" class="quote-author"></p>
+      </div>
+
+      <div class="actions">
+        <button id="newQuoteBtn" class="primary">Новая цитата</button>
+        <button id="favBtn">★ В избранное</button>
+        <button id="copyBtn">Копировать</button>
+      </div>
+
+      <div class="share-row">
+        <span class="muted">Поделиться:</span>
+        <button onclick="shareQuote('tg')">Telegram</button>
+        <button onclick="shareQuote('wa')">WhatsApp</button>
+        <button onclick="shareQuote('vk')">VK</button>
+      </div>
+    </div>
+
+    <!-- 4. Поиск по автору или ключевому слову -->
+    <div class="card">
+      <h2>Поиск цитат</h2>
+      <input
+        type="text"
+        id="searchInput"
+        placeholder="Введите имя автора или ключевое слово..."
+      />
+      <div id="searchResults" class="list"></div>
+    </div>
+
+    <!-- 3. Избранные цитаты (LocalStorage) -->
+    <div class="card">
+      <h2>Избранные цитаты</h2>
+      <div id="favoritesList" class="list"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
